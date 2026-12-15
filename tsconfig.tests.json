@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "types": ["node", "jest"],
+    "skipLibCheck": false
+  },
+  "include": ["src", "tests/*.ts"]
+}

@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["**", "!**/graphify-out", "!tests/cleanData.test.ts"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 4, "lineWidth": 110 },
+  "javascript": { "formatter": { "quoteStyle": "single" } }
+}

@@ -779,7 +779,7 @@ describe('deepClean — comprehensive test suite (56 cases)', () => {
         });
     });
 
-    // برای خط 14 (احتمالاً مربوط به Buffer-like objects)
+    // Buffer-like objects and primitive wrappers.
     it('54 - handles Buffer-like objects and special atomic values', () => {
         // Buffer-like object
         const bufferLike = { type: 'Buffer', data: [1, 2, 3] };

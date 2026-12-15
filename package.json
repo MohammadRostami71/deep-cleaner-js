@@ -1,16 +1,23 @@
 {
   "name": "deep-cleaner-js",
-  "version": "2.1.1",
-  "description": "A powerful TypeScript/JavaScript library for deeply cleaning objects and arrays by removing null, undefined, empty strings, zeros, and empty structures",
+  "version": "2.2.0",
+  "description": "Clean nested objects and arrays with configurable rules, protected paths and removal reports.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts --out-dir dist",
-    "dev": "ts-node src/index.ts",
+    "build": "tsup src/index.ts src/types.ts --format cjs,esm --dts --sourcemap --minify --clean",
+    "dev": "npm run build -- --watch",
+    "lint": "biome lint src tests scripts",
+    "format:check": "biome format src tests scripts",
+    "typecheck": "tsc --noEmit -p tsconfig.tests.json",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
-    "prepublishOnly": "npm run build && npm test"
+    "test:coverage": "jest --coverage --runInBand",
+    "test:package": "node scripts/smoke.mjs",
+    "bench": "node scripts/bench.mjs",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run build && npm run test:package",
+    "prepublishOnly": "npm run check",
+    "prepack": "npm run build"
   },
   "keywords": [
     "deep-clean",
@@ -26,7 +33,6 @@
     "remove-undefined",
     "empty-objects",
     "empty-arrays",
-    "deep-clean",
     "js",
     "ts",
     "object-clean",
@@ -52,7 +58,34 @@
     "@types/node": "^24.7.0",
     "jest": "^29.7.0",
     "ts-jest": "^29.4.4",
-    "tsup": "^8.5.0",
-    "typescript": "^5.9.3"
+    "tsup": "8.5.0",
+    "typescript": "^5.9.3",
+    "@biomejs/biome": "^2.3.0",
+    "esbuild": "^0.25.10"
+  },
+  "module": "dist/index.mjs",
+  "sideEffects": false,
+  "files": [
+    "dist/index.*",
+    "dist/types.*",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "default": "./dist/index.js"
+    },
+    "./dist/index": "./dist/index.js",
+    "./dist/types": "./dist/types.js",
+    "./dist/*": "./dist/*",
+    "./README.md": "./README.md",
+    "./package.json": "./package.json"
   }
 }

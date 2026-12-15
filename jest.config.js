@@ -1,10 +1,11 @@
-/** @type {import('ts-jest').JestConfigWithTsJest} */
+/** @type {import('jest').Config} */
 module.exports = {
     preset: 'ts-jest',
     testEnvironment: 'node',
     roots: ['<rootDir>/tests'],
-    moduleFileExtensions: ['ts', 'js', 'json'],
-    transform: {
-        '^.+\\.ts$': 'ts-jest',
+    cacheDirectory: '<rootDir>/.local/jest',
+    collectCoverageFrom: ['src/index.ts'],
+    coverageThreshold: {
+        global: { branches: 95, functions: 100, lines: 100, statements: 95 },
     },
 };
